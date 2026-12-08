@@ -3,6 +3,7 @@ import userRoutes from "./user.routes";
 import adminRoutes from "./admin.routes";
 import authRoutes from "./auth.routes";
 import voiceGenerationRoutes from "./voiceGeneration.routes";
+import documentRoutes from "./document.routes";
 
 const router = Router();
 
@@ -10,5 +11,6 @@ router.use("/auth", authRoutes);
 router.use("/users", userRoutes);
 router.use("/admins", adminRoutes);
 router.use("/voiceGeneration", voiceGenerationRoutes);
+router.use("/docs", documentRoutes);
 
 export default router;

@@ -14,3 +14,17 @@ export const rateLimiter = rateLimit({
     });
   },
 });
+
+// Dedicated limiter for AI-intensive endpoints (document indexing & RAG chat)
+export const aiRateLimiter = rateLimit({
+  windowMs: 5 * 60 * 1000, // 5 minutes
+  max: 45,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req: Request, res: Response) => {
+    res.status(429).json({
+      status: "error",
+      message: "AI rate limit reached. Please wait a moment and try again.",
+    });
+  },
+});

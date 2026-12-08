@@ -25,7 +25,14 @@ export const validate =
       });
     }
 
-    // Replace req[source] with parsed data
-    req[source] = result.data;
+    // Express 5 makes req.query / req.params getters; only req.body is directly writable
+    if (source === "body") {
+      req.body = result.data;
+    } else {
+      (req as any).validated = {
+        ...((req as any).validated || {}),
+        [source]: result.data,
+      };
+    }
     next();
   };
