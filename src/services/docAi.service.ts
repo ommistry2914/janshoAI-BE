@@ -7,7 +7,7 @@ import logger from "../utils/logger";
 
 let aiClient: GoogleGenAI | null = null;
 
-function getAiClient(): GoogleGenAI {
+export function getAiClient(): GoogleGenAI {
   if (!config.GEMINI_API_KEY) {
     throw new ApiError(503, "GEMINI_API_KEY is not configured in environment variables");
   }
@@ -19,7 +19,7 @@ function getAiClient(): GoogleGenAI {
 
 const EMBEDDING_DIM = 768;
 
-function buildThinkingConfig(model: string) {
+export function buildThinkingConfig(model: string) {
   // Gemini 3.5 Flash supports thinkingBudget: 0 for low-latency RAG; flash-lite rejects thinkingBudget
   if (model.includes("flash-lite")) {
     return undefined;
@@ -27,7 +27,7 @@ function buildThinkingConfig(model: string) {
   return { thinkingBudget: 0 };
 }
 
-function getChatModelsToTry(): string[] {
+export function getChatModelsToTry(): string[] {
   return Array.from(
     new Set([
       config.GEMINI_CHAT_MODEL || "gemini-3.5-flash-lite",
